@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #090909;
+  --surface-sidebar: #111111;
+  --surface-card: #121212;
+  --surface-elevated: #161616;
+  --surface-trust: #141414;
+  --gold-primary: #D4AF37;
+  --gold-light: #F3D578;
+  --gold-deep: #9E7B1C;
+  --gold-gradient: linear-gradient(135deg, #F3D578 0%, #D4AF37 50%, #A68020 100%);
+  --text-primary: #F5F5F0;
+  --text-secondary: #A3A3A3;
+  --border-gold-subtle: rgba(212, 175, 55, 0.22);
+  --border-gold-hover: rgba(212, 175, 55, 0.65);
+  --glow-gold-hover: 0 0 28px rgba(212, 175, 55, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form controls */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+.font-luxury-en {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-luxury-ar {
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+
+/* Safari-compatible glassmorphism helper */
+.glass-obsidian {
+  background-color: rgba(9, 9, 9, 0.85);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.glass-panel {
+  background-color: rgba(17, 17, 17, 0.92);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* Gold metallic gradient typography */
+.text-gold-gradient {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Primary gold metallic button surface */
+.bg-gold-gradient {
+  background: var(--gold-gradient);
+}
+
+/* Luxury card border & hover glow */
+.luxury-card {
+  background: linear-gradient(180deg, #141414 0%, #101010 100%);
+  border: 1px solid var(--border-gold-subtle);
+  transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-card:hover {
+  border-color: var(--border-gold-hover);
+  box-shadow: var(--glow-gold-hover), inset 0 1px 0 rgba(243, 213, 120, 0.12);
+}
+
+/* GPU-composited metallic shimmer sweep on primary CTA */
+@keyframes goldShimmerSweep {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 252, 232, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.btn-shimmer:hover::after {
+  animation: goldShimmerSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Diagonal metallic specular glint across watch bezel & perfume crystal */
+@keyframes specularGlint {
+  0%, 72%, 100% {
+    transform: translate3d(-150%, -10%, 0) rotate(24deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  92% {
+    transform: translate3d(220%, 10%, 0) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+.specular-glint-beam {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 38%,
+    rgba(243, 213, 120, 0.36) 49%,
+    rgba(255, 250, 224, 0.55) 50%,
+    rgba(243, 213, 120, 0.25) 52%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  animation: specularGlint 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.specular-glint-delayed {
+  animation-delay: 1.6s;
+}
+
+/* Ambient amber mist/bokeh particle drift */
+@keyframes amberParticleRise {
+  0% {
+    transform: translate3d(0, 24px, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 14px), -95px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.amber-particle {
+  will-change: transform, opacity;
+  animation: amberParticleRise var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Custom sleek dark-gold scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.55);
+}
+
+/* Reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+  .specular-glint-beam,
+  .amber-particle,
+  .btn-shimmer:hover::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* Clean Printable Luxury Invoice Styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-invoice-root {
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-invoice-root * {
+    color: #111111 !important;
+    border-color: #d4af37 !important;
+    background: transparent !important;
+  }
+}
