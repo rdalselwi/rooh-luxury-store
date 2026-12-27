@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Heart,
-  LayoutDashboard,
   Menu,
   Search,
   ShoppingCart,
@@ -26,7 +25,6 @@ export function Navbar() {
     isRtl,
     toggleLanguage,
     copy,
-    navigate,
     products,
     categories,
     settings,
@@ -394,18 +392,6 @@ export function Navbar() {
               <User className="w-[19px] h-[19px]" strokeWidth={1.25} />
             </button>
 
-            {/* Direct Admin Dashboard Icon Button */}
-            <button
-              id="navbar-admin-btn"
-              type="button"
-              onClick={() => navigate('admin')}
-              title={copy.nav.adminPanel}
-              aria-label={copy.nav.adminPanel}
-              className="hidden sm:flex min-h-[44px] min-w-[44px] items-center justify-center text-[#D4AF37]/80 hover:text-[#F3D578] transition-colors cursor-pointer"
-            >
-              <LayoutDashboard className="w-[18px] h-[18px]" strokeWidth={1.3} />
-            </button>
-
             {/* EN / AR Language Switcher */}
             <button
               id="navbar-lang-toggle"
@@ -521,18 +507,7 @@ export function Navbar() {
                 })}
               </nav>
 
-              <div className="pt-4 border-t border-[#D4AF37]/15 space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    navigate('admin');
-                  }}
-                  className="w-full min-h-[44px] rounded-xl bg-[#D4AF37]/14 border border-[#D4AF37]/40 text-xs font-bold text-[#F3D578] hover:bg-[#D4AF37]/22 transition flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <LayoutDashboard className="w-4 h-4" strokeWidth={1.4} />
-                  <span>{copy.account.openAdmin}</span>
-                </button>
+              <div className="pt-4 border-t border-[#D4AF37]/15">
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"

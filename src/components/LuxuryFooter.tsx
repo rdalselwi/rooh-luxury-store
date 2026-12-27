@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, LayoutDashboard, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export function LuxuryFooter() {
-  const { lang, copy, settings, navigate } = useStore();
+  const { lang, copy, settings } = useStore();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -126,18 +126,7 @@ export function LuxuryFooter() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => navigate('admin')}
-              className="inline-flex items-center gap-1.5 text-xs text-[#D4AF37]/80 hover:text-[#F3D578] transition cursor-pointer"
-            >
-              <LayoutDashboard className="w-3.5 h-3.5" strokeWidth={1.4} />
-              <span>{copy.nav.adminPanel} (/admin)</span>
-            </button>
-            <span className="text-[#D4AF37]/25">|</span>
-            <p className="text-xs text-[#737373]">{copy.contact.copyright}</p>
-          </div>
+          <p className="text-xs text-[#737373]">{copy.contact.copyright}</p>
         </div>
       </div>
     </footer>

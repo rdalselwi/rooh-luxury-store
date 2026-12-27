@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Crown, LayoutDashboard, PhoneCall, ShieldCheck, X } from 'lucide-react';
+import { Crown, PhoneCall, ShieldCheck, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 export function AccountModal() {
-  const { copy, settings, navigate, isAccountOpen, setIsAccountOpen } = useStore();
+  const { copy, settings, isAccountOpen, setIsAccountOpen } = useStore();
 
   useBodyScrollLock(isAccountOpen);
 
@@ -78,22 +78,11 @@ export function AccountModal() {
               </div>
             </div>
 
-            <div className="mt-6 space-y-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsAccountOpen(false);
-                  navigate('admin');
-                }}
-                className="min-h-[46px] w-full rounded-xl bg-gold-gradient text-[#090909] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <LayoutDashboard className="w-4 h-4" strokeWidth={1.8} />
-                <span>{copy.account.openAdmin}</span>
-              </button>
+            <div className="mt-6">
               <button
                 type="button"
                 onClick={() => setIsAccountOpen(false)}
-                className="min-h-[44px] w-full rounded-xl border border-[#D4AF37]/25 text-xs font-semibold text-[#D4D4CE] hover:bg-white/5 transition cursor-pointer"
+                className="min-h-[46px] w-full rounded-xl bg-gold-gradient text-[#090909] text-sm font-bold cursor-pointer"
               >
                 {copy.account.close}
               </button>
