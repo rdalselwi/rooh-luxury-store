@@ -832,7 +832,7 @@ export const UI_COPY: Record<
       namePlaceholder: 'الاسم الكامل',
       emailPlaceholder: 'البريد الإلكتروني',
       messagePlaceholder: 'كيف يمكننا خدمتك اليوم؟',
-      submit: 'إرسال للكونسيرج',
+      submit: 'إرسال',
       sentTitle: 'تم إرسال رسالتك بنجاح',
       sentSubtitle: 'سيتواصل معك مستشارنا الخاص قريباً.',
       copyright: '© 2026 رُوح | ROOH LUXURY STORE. جميع الحقوق محفوظة.',
