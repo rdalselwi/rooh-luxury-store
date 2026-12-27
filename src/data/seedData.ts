@@ -614,13 +614,13 @@ export const SEED_SETTINGS: StoreSettings = {
   freeShippingThreshold: 500,
   taxEnabled: false,
   taxRate: 15,
-  whatsapp: '+966 800 888 7664',
-  phone: '+966 800 888 7664',
-  email: 'concierge@roohluxury.com',
+  whatsapp: '+967 777 572 644',
+  phone: '+967 777 572 644',
+  email: 'r.dalselwi@gmail.com',
   instagram: '@roohluxurystore',
   address: {
-    ar: 'الرياض — طريق الملك فهد، صالة رُوح الملكية',
-    en: 'Riyadh — King Fahd Rd, ROOH Royal Salon',
+    ar: 'صنعاء، اليمن — رُوح الملكية',
+    en: "Sana'a, Yemen — Rooh Al-Malakiya",
   },
 };
 
